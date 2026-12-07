@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Website portofolio pribadi: tentang saya, kemampuan, dan daftar proyek.">
+  <title>Portofolio | Nama Lengkap Anda</title>
+
+  <!-- Font & Framework (Bootstrap 5) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Gaya kustom -->
+  <link href="style.css" rel="stylesheet">
+</head>
+
+<body>
+  <!-- ===================== NAVBAR ===================== -->
+  <nav id="mainNav" class="navbar navbar-expand-lg fixed-top site-nav">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#home" id="navBrand">Portofolio</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+              data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false"
+              aria-label="Buka menu navigasi">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="#home">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">Tentang Saya</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Kemampuan</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Proyek</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Kontak</a></li>
+          <li class="nav-item ms-lg-2">
+            <button id="themeToggle" class="btn btn-sm btn-outline-brand" type="button"
+                    aria-label="Ganti tema terang atau gelap">🌙</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ===================== HOME ===================== -->
+    <section id="home" class="hero d-flex align-items-center">
+      <div class="container">
+        <div class="row align-items-center gy-5">
+          <div class="col-lg-7 order-2 order-lg-1">
+            <p class="hero-greeting">Halo, saya</p>
+            <h1 class="hero-name" id="heroName"></h1>
+            <h2 class="hero-role"><span id="typedRole"></span><span class="cursor" aria-hidden="true">|</span></h2>
+            <p class="lead hero-tagline" id="heroTagline"></p>
+            <div class="d-flex flex-wrap gap-3 mt-4">
+              <a href="#projects" class="btn btn-brand btn-lg">Lihat Proyek</a>
+              <a href="#contact" class="btn btn-outline-brand btn-lg">Hubungi Saya</a>
+            </div>
+          </div>
+          <div class="col-lg-5 order-1 order-lg-2 text-center">
+            <div class="avatar-wrap">
+              <img id="heroPhoto" class="avatar" alt="Foto profil" width="320" height="320">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section id="about" class="section">
+      <div class="container">
+        <h2 class="section-title reveal">Tentang Saya</h2>
+        <div class="row gy-4 align-items-center">
+          <div class="col-md-4 text-center reveal">
+            <img id="aboutPhoto" class="about-photo" alt="Foto profil" width="280" height="280">
+          </div>
+          <div class="col-md-8 reveal">
+            <div id="aboutText"></div>
+            <dl class="row about-info mt-4" id="aboutInfo"></dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SKILLS ===================== -->
+    <section id="skills" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title reveal">Kemampuan</h2>
+        <div class="row gy-5">
+          <div class="col-lg-7 reveal">
+            <h3 class="h5 mb-4">Kemampuan Teknis</h3>
+            <div id="techSkills"></div>
+          </div>
+          <div class="col-lg-5 reveal">
+            <h3 class="h5 mb-4">Kemampuan Non-Teknis</h3>
+            <div id="softSkills" class="d-flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PROJECTS ===================== -->
+    <section id="projects" class="section">
+      <div class="container">
+        <h2 class="section-title reveal">Portofolio &amp; Proyek</h2>
+        <div id="projectFilters" class="d-flex flex-wrap justify-content-center gap-2 mb-4 reveal"
+             role="group" aria-label="Filter kategori proyek"></div>
+        <div id="projectGrid" class="row g-4"></div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section id="contact" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title reveal">Kontak</h2>
+        <div class="row gy-4">
+          <div class="col-lg-5 reveal">
+            <p class="mb-4">Tertarik bekerja sama atau ingin bertanya? Silakan hubungi saya melalui kontak di bawah ini atau kirim pesan lewat formulir.</p>
+            <ul class="list-unstyled contact-list" id="contactList"></ul>
+          </div>
+          <div class="col-lg-7 reveal">
+            <form id="contactForm" class="card card-body shadow-sm needs-validation" novalidate>
+              <div class="mb-3">
+                <label for="cName" class="form-label">Nama</label>
+                <input type="text" class="form-control" id="cName" required minlength="2">
+                <div class="invalid-feedback">Mohon isi nama Anda (minimal 2 karakter).</div>
+              </div>
+              <div class="mb-3">
+                <label for="cEmail" class="form-label">Email</label>
+                <input type="email" class="form-control" id="cEmail" required>
+                <div class="invalid-feedback">Mohon isi alamat email yang valid.</div>
+              </div>
+              <div class="mb-3">
+                <label for="cMessage" class="form-label">Pesan</label>
+                <textarea class="form-control" id="cMessage" rows="5" required minlength="10"></textarea>
+                <div class="invalid-feedback">Mohon isi pesan (minimal 10 karakter).</div>
+              </div>
+              <button type="submit" class="btn btn-brand">Kirim Pesan</button>
+              <div id="formStatus" class="alert alert-success mt-3 mb-0 d-none" role="status"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container py-4 d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+      <p class="mb-0" id="footerText"></p>
+      <div id="footerLinks" class="d-flex gap-3"></div>
+    </div>
+  </footer>
+
+  <button id="backToTop" class="back-to-top" type="button" aria-label="Kembali ke atas">↑</button>
+
+  <!-- ===================== MODAL DETAIL PROYEK ===================== -->
+  <div class="modal fade" id="projectModal" tabindex="-1" aria-labelledby="projectModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title h5" id="projectModalTitle"></h3>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+          <p class="text-muted small mb-2" id="projectModalMeta"></p>
+          <p id="projectModalSummary"></p>
+          <ul id="projectModalDetails"></ul>
+          <div id="projectModalTags" class="d-flex flex-wrap gap-2"></div>
+        </div>
+        <div class="modal-footer">
+          <a id="projectModalLink" class="btn btn-brand d-none" href="#" target="_blank" rel="noopener">Lihat Proyek</a>
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Skrip: Bootstrap bundle, data, lalu logika utama -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
